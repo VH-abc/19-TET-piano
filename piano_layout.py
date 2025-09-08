@@ -4,9 +4,11 @@ import numpy as np
 TET = 19 # semitones per octave
 FIFTH = round(np.log2(3/2) * TET) # semitones in a fifth
 
-NUM_CENTRAL = 3
+NUM_CENTRAL = 5 # how many of the most central keys to highlight
 NUM_PERIPHERAL = 4
 NUM_CP = NUM_CENTRAL + NUM_PERIPHERAL
+
+COLOR_ROUNDING = 2 # round colors into buckets of this size (1 for no rounding)
 
 PARTIAL_STEM_COEFF = 0 # how much shorter the white keys with half black space are
 WIDTH_CONST = 20 # pixels per semitone
@@ -56,11 +58,13 @@ def get_key_color(semitone):
     if semitone not in circle_of_fifths[0:(NUM_CENTRAL+1)//2] + circle_of_fifths[-(NUM_CENTRAL//2):] or NUM_CENTRAL == 0 or (NUM_CENTRAL == 1 and semitone != 0):
         COF_index = circle_of_fifths.index(semitone)
         adjusted_index = (COF_index - (NUM_CENTRAL+1)//2) % TET
+        adjusted_index = int(np.round((adjusted_index+1e-5) / COLOR_ROUNDING) * COLOR_ROUNDING)
         return cmap[adjusted_index]
     else:
         # return [0.3, 0.3, 0.3]
         COF_index = circle_of_fifths.index(semitone)
         adjusted_index = (COF_index + NUM_CENTRAL//2) % TET
+        adjusted_index = int(np.round((adjusted_index+1e-5) / COLOR_ROUNDING) * COLOR_ROUNDING)
         return cmap2[adjusted_index]
 
     # COF_index = circle_of_fifths.index(semitone)
